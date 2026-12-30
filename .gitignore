@@ -1,0 +1,60 @@
+# =============================================================================
+# ReasonLM .gitignore
+# =============================================================================
+# Note: Git cannot filter by file size automatically inside .gitignore.
+# Keep all files > 25 MB (weights, binary shards, archives) out of Git and
+# upload final release weights (e.g. reasonlm_125m_grpo_fp16_weights.pt) to
+# GitHub Releases instead.
+
+# --- Model weights & checkpoints (strictly excluded from Git) ---
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+checkpoints/
+
+# --- Raw extracted cloud output & bundles ---
+output/
+*.zip
+*.tar.gz
+*.tgz
+
+# --- Local large data artifacts (keep cloud_*tokenizer.json tracked) ---
+data/smoke/
+data/cloud_125m/*.bin
+data/cloud_125m/*.jsonl
+*.parquet
+
+# --- Logs (keep the final Kaggle summary log tracked) ---
+*.log
+!cloud_training.log
+
+# --- Python environments, bytecode & tool caches ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+_cloud_dryrun_tmp/
+tmp/
+*.tmp
+
+# --- Secrets & local environment files ---
+.env
+.env.*
+kaggle.json
+*.pem
+*.key
+
+# --- OS / IDE clutter ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

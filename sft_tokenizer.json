@@ -1,0 +1,201 @@
+{
+  "base_vocab_size": 256,
+  "bpe_vocab_size": 276,
+  "vocab_size": 284,
+  "merges": [
+    {
+      "pair": [
+        116,
+        104
+      ],
+      "new_id": 256,
+      "token": "th"
+    },
+    {
+      "pair": [
+        256,
+        105
+      ],
+      "new_id": 257,
+      "token": "thi"
+    },
+    {
+      "pair": [
+        257,
+        110
+      ],
+      "new_id": 258,
+      "token": "thin"
+    },
+    {
+      "pair": [
+        258,
+        107
+      ],
+      "new_id": 259,
+      "token": "think"
+    },
+    {
+      "pair": [
+        259,
+        62
+      ],
+      "new_id": 260,
+      "token": "think>"
+    },
+    {
+      "pair": [
+        48,
+        43
+      ],
+      "new_id": 261,
+      "token": "0+"
+    },
+    {
+      "pair": [
+        60,
+        47
+      ],
+      "new_id": 262,
+      "token": "</"
+    },
+    {
+      "pair": [
+        97,
+        110
+      ],
+      "new_id": 263,
+      "token": "an"
+    },
+    {
+      "pair": [
+        263,
+        115
+      ],
+      "new_id": 264,
+      "token": "ans"
+    },
+    {
+      "pair": [
+        264,
+        119
+      ],
+      "new_id": 265,
+      "token": "answ"
+    },
+    {
+      "pair": [
+        265,
+        101
+      ],
+      "new_id": 266,
+      "token": "answe"
+    },
+    {
+      "pair": [
+        266,
+        114
+      ],
+      "new_id": 267,
+      "token": "answer"
+    },
+    {
+      "pair": [
+        267,
+        62
+      ],
+      "new_id": 268,
+      "token": "answer>"
+    },
+    {
+      "pair": [
+        61,
+        60
+      ],
+      "new_id": 269,
+      "token": "=<"
+    },
+    {
+      "pair": [
+        269,
+        260
+      ],
+      "new_id": 270,
+      "token": "=<think>"
+    },
+    {
+      "pair": [
+        48,
+        61
+      ],
+      "new_id": 271,
+      "token": "0="
+    },
+    {
+      "pair": [
+        48,
+        44
+      ],
+      "new_id": 272,
+      "token": "0,"
+    },
+    {
+      "pair": [
+        262,
+        260
+      ],
+      "new_id": 273,
+      "token": "</think>"
+    },
+    {
+      "pair": [
+        273,
+        60
+      ],
+      "new_id": 274,
+      "token": "</think><"
+    },
+    {
+      "pair": [
+        274,
+        268
+      ],
+      "new_id": 275,
+      "token": "</think><answer>"
+    }
+  ],
+  "special_tokens": [
+    {
+      "token": "<|pad|>",
+      "id": 276
+    },
+    {
+      "token": "<|eos|>",
+      "id": 277
+    },
+    {
+      "token": "<|user|>",
+      "id": 278
+    },
+    {
+      "token": "<|assistant|>",
+      "id": 279
+    },
+    {
+      "token": "<think>",
+      "id": 280
+    },
+    {
+      "token": "</think>",
+      "id": 281
+    },
+    {
+      "token": "<answer>",
+      "id": 282
+    },
+    {
+      "token": "</answer>",
+      "id": 283
+    }
+  ]
+}

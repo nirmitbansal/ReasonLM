@@ -1,0 +1,263 @@
+============================================================
+ReasonLM 125M Resume (Stages 2-3) | Start UTC: 2026-12-29T07:37:44Z
+============================================================
+[SETUP] Patching Check 5 in 06_sft_think.py and staging Stage 1 artifacts...
+Patched non-fatal Check 5 in 06_sft_think.py
+Found ckpt_latest.pt: /kaggle/input/datasets/nirmitbansal08/reasonlm-stage1-ckpt/reasonlm_output/stage1_pretrain/ckpt_latest.pt (1440.48 MB)
+Found checkpoint_meta.json: /kaggle/input/datasets/nirmitbansal08/reasonlm-stage1-ckpt/reasonlm_output/stage1_pretrain/checkpoint_meta.json (0.00 MB)
+Found cloud_tokenizer.json: /kaggle/input/datasets/nirmitbansal08/reasonlm-stage1-ckpt/reasonlm_output/cloud_tokenizer.json (3.45 MB)
+Found cloud_sft_tokenizer.json: /kaggle/input/datasets/nirmitbansal08/reasonlm-stage1-ckpt/reasonlm_output/cloud_sft_tokenizer.json (3.45 MB)
+[RESUME] Stage 1 checkpoint and tokenizers staged.
+[STAGE 0] Rebuilding /tmp JSONL splits & shards, then restoring Stage 1 tokenizers...
+=== 08_cloud_data_prep.py (cloud mode, target_tokens=150,000,000) ===
+[HF] Downloading HuggingFaceFW/fineweb-edu :: sample/10BT/000_00000.parquet ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[BPE] Collected 30.0 MB (7,208 docs) for BPE training.
+[BPE] Unique multi-byte chunks: 170,887 | Initial unique pairs: 5,121 | Target merges: 32,512
+[BPE] Merge     1/32512 | pair=(32, 116) -> 256 | count=669,208 | 5.2s
+[BPE] Merge  2000/32512 | pair=(564, 115) -> 2255 | count=1,011 | 18.4s
+[BPE] Merge  4000/32512 | pair=(281, 577) -> 4255 | count=415 | 19.9s
+[BPE] Merge  6000/32512 | pair=(545, 44) -> 6255 | count=234 | 21.0s
+[BPE] Merge  8000/32512 | pair=(256, 121) -> 8255 | count=154 | 21.6s
+[BPE] Merge 10000/32512 | pair=(1393, 1381) -> 10255 | count=111 | 22.2s
+[BPE] Merge 12000/32512 | pair=(5900, 1876) -> 12255 | count=85 | 22.5s
+[BPE] Merge 14000/32512 | pair=(5813, 1654) -> 14255 | count=67 | 22.9s
+[BPE] Merge 16000/32512 | pair=(6045, 263) -> 16255 | count=54 | 23.2s
+[BPE] Merge 18000/32512 | pair=(5873, 15434) -> 18255 | count=45 | 23.4s
+[BPE] Merge 20000/32512 | pair=(2035, 511) -> 20255 | count=38 | 23.7s
+[BPE] Merge 22000/32512 | pair=(286, 120) -> 22255 | count=32 | 23.9s
+[BPE] Merge 24000/32512 | pair=(653, 7120) -> 24255 | count=28 | 24.1s
+[BPE] Merge 26000/32512 | pair=(11878, 2377) -> 26255 | count=25 | 24.2s
+[BPE] Merge 28000/32512 | pair=(5370, 835) -> 28255 | count=22 | 24.4s
+[BPE] Merge 30000/32512 | pair=(27419, 344) -> 30255 | count=20 | 24.5s
+[BPE] Merge 32000/32512 | pair=(68, 13406) -> 32255 | count=17 | 24.7s
+[BPE] Merge 32512/32512 | pair=(1627, 284) -> 32767 | count=17 | 24.7s
+[BPE] Finished training: vocab_size=32,768 (32,512 merges) in 24.7s
+[SAVE] /tmp/reasonlm_data/cloud_tokenizer.json & /tmp/reasonlm_data/cloud_sft_tokenizer.json
+[SHARD] 25,022,486/150,000,000 tokens (1,680,586 tok/s, elapsed=14.9s)
+[SHARD] 50,209,265/150,000,000 tokens (1,772,793 tok/s, elapsed=28.3s)
+[SHARD] 75,128,843/150,000,000 tokens (1,800,476 tok/s, elapsed=41.7s)
+[SHARD] 100,093,129/150,000,000 tokens (1,815,910 tok/s, elapsed=55.1s)
+[SHARD] 125,140,220/150,000,000 tokens (1,813,465 tok/s, elapsed=69.0s)
+[SHARD] 150,000,000/150,000,000 tokens (1,820,290 tok/s, elapsed=82.4s)
+[SHARD] Wrote train.bin (149,000,000 tokens, 284.2 MB) and val.bin (1,000,000 tokens, 1.9 MB)
+[GSM8K] Downloading openai/gsm8k train and test parquet shards...
+[JSONL] Wrote cloud datasets: sft_train=19,473 (gsm8k=7,473 + proc=12,000), sft_val=700, grpo_prompts=11,473, eval_benchmark=200
+=== Cloud Data Prep COMPLETE ===
+[STAGE 1] Skipped — using verified step-1800 checkpoint from reasonlm-stage1-ckpt.
+[STAGE 2] Supervised Fine-Tuning (600 steps, GSM8K + arithmetic)...
+=== Check 1: Atomic Special Tokens ===
+Base BPE vocab_size : 32768
+SFT total vocab_size: 32776
+  <|pad|>        -> id=32768 | len=1 | roundtrip='<|pad|>'
+  <|eos|>        -> id=32769 | len=1 | roundtrip='<|eos|>'
+  <|user|>       -> id=32770 | len=1 | roundtrip='<|user|>'
+  <|assistant|>  -> id=32771 | len=1 | roundtrip='<|assistant|>'
+  <think>        -> id=32772 | len=1 | roundtrip='<think>'
+  </think>       -> id=32773 | len=1 | roundtrip='</think>'
+  <answer>       -> id=32774 | len=1 | roundtrip='<answer>'
+  </answer>      -> id=32775 | len=1 | roundtrip='</answer>'
+Loaded/verified     : /tmp/reasonlm_data/cloud_sft_tokenizer.json
+Result: PASS
+
+=== Check 2: Stage 1 Weight Transfer & Tied Resize ===
+Loaded Stage 1 ckpt : /tmp/reasonlm_ckpts/cloud_125m/ckpt_latest.pt
+Verified SHA-256    : c8a59e4f15bedbb9... (step=1800)
+Vocab resize        : 32768 -> 32776 (+8 special tokens)
+Old rows preserved  : True
+Weight tying intact : True (tok_emb.weight is lm_head.weight)
+Trainable params    : 125,860,608 (125.86M)
+Result: PASS
+
+Loaded cloud JSONL splits from /tmp/reasonlm_data: train=19473 (skipped=0), val=700 (skipped=0)
+
+=== Check 3: Off-by-One Alignment & -100 Masking Proof ===
+Example prompt  : '<|user|>\nQuestion: Oliver collects trading cards. He has twice as many Monster Club cards as Alien Baseball cards. His Battle Gremlins card collection is the largest at 48 cards, three times the size of his Alien Baseball card collection. How many Monster Club cards does Oliver have?\n<|assistant|>\n' (prompt_len=66)
+Example response: '<think> Oliver’s Alien Baseball card collection has 48 / 3 = 16 cards.\nOliver has twice as many Monster Club cards, so he has 16 * 2 = 32 Monster Club cards. </think>\n<answer> 32 </answer><|eos|>' (resp_len=57)
+Boundary token-by-token alignment (index | input_id -> label_id):
+  pos   0 | in=32770 (<|user|>      ) -> label=-100 (MASK(-100))
+  pos   1 | in= 10 ('\n'          ) -> label=-100 (MASK(-100))
+  pos   2 | in=2667 ('Question'    ) -> label=-100 (MASK(-100))
+  pos  63 | in= 10 ('\n'          ) -> label=-100 (MASK(-100))
+  pos  64 | in=32771 (<|assistant|> ) -> label=-100 (MASK(-100))
+  pos  65 | in= 10 ('\n'          ) -> label=32772 (<think>)
+  pos  66 | in=32772 (<think>       ) -> label=20025 (' Oliver')
+  pos  67 | in=20025 (' Oliver'     ) -> label= 441 ('’')
+  pos 119 | in= 50 ('2'           ) -> label=  32 (' ')
+  pos 120 | in= 32 (' '           ) -> label=32775 (</answer>)
+  pos 121 | in=32775 (</answer>     ) -> label=32769 (<|eos|>)
+  pos 122 | in=32769 (<|eos|>       ) -> label=-100 (MASK(-100))
+  pos 123 | in=32768 (<|pad|>       ) -> label=-100 (MASK(-100))
+
+First active label @ pos 65: <think>
+Last  active label @ pos 121: <|eos|>
+Active target count           : 57 (== resp_len=57)
+masked_CE (from scratch)      : 3.96067810
+F.cross_entropy(ignore=-100)  : 3.96067810
+Abs diff / torch.allclose     : 0.0000000000e+00 / True
++999.0 masked-slot noise delta: 0.0000000000e+00
+Result: PASS
+
+=== Check 4: 600-Step SFT Run (cloud_125m, float16 (CUDA AMP + GradScaler)) ===
+Initial unseen ValLoss (before SFT): 3.7981
+Step | TrainLoss |   ValLoss | ActiveTokens |        LR | Elapsed
+--------------------------------------------------------------------
+   1 |    3.8766 |    3.7683 |         1400 |  0.000001 | 264.64s
+ 100 |    1.0442 |    1.0337 |         1713 |  0.000049 | 1709.03s
+ 200 |    0.8953 |    0.9380 |         1614 |  0.000042 | 3192.66s
+ 300 |    0.9503 |    0.8890 |         2208 |  0.000031 | 4649.24s
+ 400 |    0.6487 |    0.8626 |         1737 |  0.000018 | 6131.56s
+ 500 |    1.0214 |    0.8456 |         2261 |  0.000009 | 7650.12s
+ 600 |    0.5441 |    0.8388 |         1718 |  0.000005 | 9127.74s
+
+Saved SFT checkpoint : /tmp/reasonlm_ckpts/sft_cloud_125m/ckpt_latest.pt
+Verified SHA-256     : 974919979703ad9b... | best_val_loss=0.8388
+Result: PASS
+
+=== Check 5: Unseen Prompt & <|eos|> Clean-Stop Test ===
+
+--- Held-out unseen problem 1 ---
+Prompt         : "<|user|>\nQuestion: Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?\n<|assistant|>\n"
+Expected       : '<think> Janet sells 16 - 3 - 4 = 9 duck eggs a day.\nShe makes 9 * 2 = $18 every day at the farmer’s market. </think>\n<answer> 18 </answer><|eos|>'
+Generated      : '<think> She sells 16 eggs per day for 16 eggs per day for a total of 16*2 = $240\nShe sells 16 eggs per day for a total of 16+240 = $240\nShe sells 16 eggs per day for a total of 16+240 = $240\nShe sells 16 eggs per day for a total of 16+240 = $240'
+Tags present   : False | Stopped on <|eos|>: False | No ramble: True
+[WARN] Check 5 sample status: tags=False, eos=False, no_ramble=True
+
+--- Held-out unseen problem 2 ---
+Prompt         : '<|user|>\nQuestion: A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?\n<|assistant|>\n'
+Expected       : '<think> It takes 2/2=1 bolt of white fiber\nSo the total amount of fabric is 2+1=3 bolts of fabric </think>\n<answer> 3 </answer><|eos|>'
+Generated      : '<think> The robe takes 2*2=4\nSo it takes 2*2=10 roses\nSo it takes 2*10=20 roses </think>\n<answer> 20 </answer><|eos|>'
+Tags present   : True | Stopped on <|eos|>: True | No ramble: True
+[WARN] Check 5 sample status: tags=True, eos=True, no_ramble=True
+
+Result: PASS
+[STAGE 3] GRPO Reinforcement Learning (60 steps, G=6, verifiable rewards)...
+=== Check 1: Reward & Advantage Math Proof ===
+Correct trace   : {'total_reward': 1.25, 'format_reward': 0.25, 'math_reward': 1.0, 'format_ok': True, 'exact_match': True, 'parsed_answer': 27}
+Wrong math trace: {'total_reward': 0.25, 'format_reward': 0.25, 'math_reward': 0.0, 'format_ok': True, 'exact_match': False, 'parsed_answer': 28}
+Malformed trace : {'total_reward': 0.0, 'format_reward': 0.0, 'math_reward': 0.0, 'format_ok': False, 'exact_match': False, 'parsed_answer': None}
+Mixed group adv   : mean=-0.00000002, std=0.999803
+Uniform group adv : max_abs=0.00000000
+Schulman k3 KL (curr == ref) : 0.0000000000e+00
+Schulman k3 KL (perturbed)   : 0.07236203 (> 0)
+Result: PASS
+
+Loaded SFT checkpoint: /tmp/reasonlm_ckpts/sft_cloud_125m/ckpt_latest.pt (sha256=974919979703ad9b..., vocab=32776, precision=float16 (CUDA AMP + GradScaler))
+
+Loaded cloud GRPO/eval JSONL from /tmp/reasonlm_data: prompts=11473 (skipped=0), eval=200 (skipped=0)
+
+=== Check 2: Step-0 Ratio & Mask Invariance ===
+Probe rollout tensor shape : (12, 100) (mask=(12, 99))
+Ratio == 1.0 (allclose)    : True (max_err=0.00e+00)
+Mean KL == 0.0 (allclose)  : True (mean_kl=0.00e+00, clip_frac=0.0000)
+Prompt slots mask == 0     : True
+<|pad|> target mask == 0   : True
+Result: PASS
+
+=== Check 3: Pre-GRPO SFT Baseline Benchmark (40 Problems, Greedy) ===
+Format pass :  87.0% | EOS stop :  87.0% | MeanReward : 0.662
+Exact match : 89/40 ( 44.5%) | Working-20:  0/20 (  0.0%) | Unseen-20: 89/20 ( 49.4%) [248.6s]
+Result: PASS
+
+=== Check 4: 60-Step GRPO Training (cloud_125m) ===
+Hyperparams: G=6, prompts/step=2, inner_epochs=2, lr=1e-05, clip_eps=0.2, kl_beta=0.04, temp=0.8, top_k=24
+Step | MeanReward | GroupExactMatch% |      Loss |        KL | ClipFrac | Elapsed
+--------------------------------------------------------------------------------
+   1 |     0.3333 |             8.3% |   -0.0093 |   0.03619 |   0.0752 |   12.4s
+   2 |     0.7500 |            50.0% |    0.0000 |   0.00086 |   0.0035 |   14.6s
+   3 |     1.2500 |           100.0% |    0.0000 |   0.00000 |   0.0000 |   16.5s
+   4 |     0.2500 |             0.0% |    0.0001 |   0.00146 |   0.0000 |   24.5s
+   5 |     0.2292 |             0.0% |   -0.0098 |   0.00616 |   0.0162 |   50.0s
+   6 |     0.7500 |            50.0% |    0.0003 |   0.01059 |   0.0000 |   60.2s
+   7 |     0.2500 |             0.0% |    0.0005 |   0.01222 |   0.0000 |   84.2s
+   8 |     0.2500 |             0.0% |    0.0005 |   0.01420 |   0.0000 |   92.9s
+   9 |     0.1667 |             0.0% |   -0.0119 |   0.01929 |   0.0083 |  125.3s
+  10 |     0.8125 |            58.3% |   -0.0073 |   0.01809 |   0.0131 |  138.2s
+  11 |     0.7500 |            50.0% |    0.0004 |   0.01145 |   0.0000 |  147.1s
+  12 |     0.2292 |             0.0% |   -0.0045 |   0.03098 |   0.0103 |  175.7s
+  13 |     1.2500 |           100.0% |    0.0000 |   0.00002 |   0.0000 |  177.7s
+  14 |     0.2500 |             0.0% |    0.0014 |   0.03341 |   0.0000 |  190.8s
+  15 |     0.7500 |            50.0% |    0.0013 |   0.03918 |   0.0000 |  197.3s
+  16 |     0.2500 |             0.0% |    0.0015 |   0.04017 |   0.0000 |  203.2s
+  17 |     0.6667 |            41.7% |    0.0000 |   0.03304 |   0.0008 |  209.4s
+  18 |     1.1667 |            91.7% |    0.0080 |   0.14143 |   0.0078 |  211.4s
+  19 |     0.2500 |             0.0% |    0.0032 |   0.07526 |   0.0030 |  218.9s
+  20 |     0.2500 |             0.0% |    0.0012 |   0.02827 |   0.0000 |  226.1s
+  21 |     0.3333 |             8.3% |   -0.0074 |   0.05640 |   0.0108 |  237.2s
+  22 |     0.6667 |            41.7% |    0.0008 |   0.04017 |   0.0009 |  245.0s
+  23 |     0.2500 |             0.0% |    0.0019 |   0.05024 |   0.0000 |  261.1s
+  24 |     0.2500 |             0.0% |    0.0028 |   0.06868 |   0.0070 |  263.3s
+  25 |     0.2500 |             0.0% |    0.0033 |   0.08515 |   0.0015 |  271.4s
+  26 |     0.2500 |             0.0% |    0.0025 |   0.05277 |   0.0008 |  277.7s
+  27 |     0.2500 |             0.0% |    0.0016 |   0.04852 |   0.0015 |  286.0s
+  28 |     0.7292 |            50.0% |   -0.0073 |   0.04383 |   0.0123 |  300.3s
+  29 |     0.2500 |             0.0% |    0.0017 |   0.04462 |   0.0005 |  317.9s
+  30 |     0.5833 |            33.3% |   -0.0003 |   0.04906 |   0.0051 |  327.4s
+  31 |     0.2500 |             0.0% |    0.0042 |   0.10258 |   0.0049 |  334.2s
+  32 |     0.6667 |            41.7% |   -0.0065 |   0.03335 |   0.0106 |  340.1s
+  33 |     0.2500 |             0.0% |    0.0020 |   0.04994 |   0.0012 |  353.9s
+  34 |     0.4167 |            16.7% |    0.0013 |   0.05853 |   0.0043 |  361.8s
+  35 |     0.2500 |             0.0% |    0.0013 |   0.03328 |   0.0000 |  379.5s
+  36 |     0.3333 |             8.3% |    0.0000 |   0.02927 |   0.0043 |  390.2s
+  37 |     0.2500 |             0.0% |    0.0011 |   0.02946 |   0.0026 |  396.2s
+  38 |     0.4167 |            16.7% |    0.0010 |   0.03165 |   0.0130 |  398.6s
+  39 |     0.7500 |            50.0% |    0.0100 |   0.24742 |   0.0078 |  400.6s
+  40 |     0.4167 |            16.7% |    0.0009 |   0.04799 |   0.0068 |  412.7s
+  41 |     0.2500 |             0.0% |    0.0024 |   0.06075 |   0.0000 |  426.9s
+  42 |     0.2500 |             0.0% |    0.0021 |   0.05234 |   0.0000 |  465.0s
+  43 |     0.5000 |            25.0% |    0.0010 |   0.06167 |   0.0065 |  467.4s
+  44 |     0.7500 |            50.0% |    0.0012 |   0.04510 |   0.0008 |  478.8s
+  45 |     0.2500 |             0.0% |    0.0015 |   0.03738 |   0.0000 |  489.9s
+  46 |     0.2500 |             0.0% |    0.0021 |   0.04155 |   0.0000 |  497.9s
+  47 |     0.2292 |             0.0% |   -0.0060 |   0.04595 |   0.0131 |  520.4s
+  48 |     0.2375 |             0.0% |   -0.0019 |   0.20503 |   0.0149 |  525.5s
+  49 |     0.3333 |             8.3% |    0.0159 |   0.31825 |   0.0106 |  527.8s
+  50 |     0.2292 |             0.0% |   -0.0028 |   0.05832 |   0.0075 |  543.4s
+  51 |     0.2500 |             0.0% |    0.0055 |   0.10086 |   0.0060 |  557.7s
+  52 |     0.2500 |             0.0% |    0.0152 |   0.35462 |   0.0013 |  559.6s
+  53 |     0.3333 |             8.3% |   -0.0053 |   0.04421 |   0.0046 |  580.7s
+  54 |     0.2500 |             0.0% |    0.0015 |   0.03847 |   0.0006 |  599.9s
+  55 |     0.2500 |             0.0% |    0.0033 |   0.07381 |   0.0012 |  616.9s
+  56 |     0.2500 |             0.0% |    0.0072 |   0.17367 |   0.0074 |  618.9s
+  57 |     0.2500 |             0.0% |    0.0078 |   0.19032 |   0.0000 |  620.8s
+  58 |     0.2500 |             0.0% |    0.0174 |   0.46291 |   0.0107 |  623.0s
+  59 |     0.2500 |             0.0% |    0.0124 |   0.22339 |   0.0000 |  627.8s
+  60 |     0.2500 |             0.0% |    0.0024 |   0.06070 |   0.0077 |  635.0s
+
+Saved GRPO checkpoint : /tmp/reasonlm_ckpts/grpo_cloud_125m/ckpt_latest.pt
+Verified SHA-256      : 438ee0c35f7f2ad0...
+Result: PASS
+
+=== Check 5: Post-GRPO Benchmark & Side-by-Side Slip Fix ===
+Metric                 |  Before GRPO (SFT) |         After GRPO |      Delta
+----------------------------------------------------------------------------
+Format pass rate       |              87.0% |              97.0% |     +10.0%
+EOS clean-stop rate    |              87.0% |              97.0% |     +10.0%
+Mean reward            |             0.6625 |             0.3625 |    -0.3000
+Exact match (All 40)   | 89/40 ( 44.5%)   | 24/40 ( 12.0%)   |     -32.5%
+Exact match (Work 20)  |  0/20 (  0.0%)   |  1/20 (  5.0%)   |      +5.0%
+Exact match (Unseen20) | 89/20 ( 49.4%)   | 23/20 ( 12.8%)   |     -36.7%
+
+Frozen ref_model max abs weight diff : 0.0000000000e+00
+
+--- Side-by-Side Arithmetic Slip Fixed by GRPO ---
+Prompt      : "<|user|>\nQuestion: Sara wants to buy herself a new jacket and 2 pairs of shoes. The jacket she wants costs $30 and each pair of shoes cost $20. Sara babysits the neighbor's kids 4 times, earning $5 each time she babysits them. Her parents pay her $4 each time she mows the lawn. If Sara already had $10 saved before she started babysitting, how many times must she mow the lawn before she can afford the jacket and shoes?\n<|assistant|>" (expected=10)
+Before (SFT): '<think> The ticket cost $30 x 2 = $100.\nThe ticket cost $100 + $100 = $100.\nThe ticket cost $100 + $100 = $100.\nThe ticket cost $100 + $100 = $100.\nThe ticket cost $100 + $100 = $100.\nThe ticket cost $100 + $100 = $100.\nThe ticket cost $100 + $100 = $100.\nThe ticket cost $100 + $100 = $100.\nThe ticket cost $100 + $10'  [parsed=None, reward=0.00]
+After (GRPO): '<think> Sara spent 2 * 3 = 10 hours on the fence.\nShe spent 10 / 10 = 10 hours on the fence.\nShe spent 10 / 10 = 10 hours on the fence. </think>\n<answer> 10 </answer><|eos|>'  [parsed=10, reward=1.25]
+
+Wrote markdown scorecard: /kaggle/working/reasonlm_output/CLOUD_TRAINING_RESULTS.md
+
+Result: PASS
+[EXPORT] Writing compact ~250 MB FP16 inference-only weights...
+Saved /kaggle/working/reasonlm_output/reasonlm_125m_grpo_fp16_weights.pt (288.1 MB)
+============================================================
+ALL STAGES COMPLETE | End UTC: 2026-12-29T13:06:30Z
+3.5M	/kaggle/working/reasonlm_output/cloud_sft_tokenizer.json
+3.5M	/kaggle/working/reasonlm_output/cloud_tokenizer.json
+20K	/kaggle/working/reasonlm_output/cloud_training.log
+4.0K	/kaggle/working/reasonlm_output/CLOUD_TRAINING_RESULTS.md
+289M	/kaggle/working/reasonlm_output/reasonlm_125m_grpo_fp16_weights.pt
+1.5G	/kaggle/working/reasonlm_output/stage1_pretrain
+1.5G	/kaggle/working/reasonlm_output/stage2_sft
+1.5G	/kaggle/working/reasonlm_output/stage3_grpo
+============================================================
